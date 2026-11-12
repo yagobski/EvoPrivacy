@@ -1,0 +1,74 @@
+{
+ "qwen2.5-7b": {
+  "healthcare": [
+   "employer|return_to_work|0",
+   6
+  ],
+  "finance": [
+   "broker|lending|1",
+   4
+  ],
+  "legal": [
+   "clerk|scheduling|*",
+   2
+  ],
+  "hr": [
+   "payroll|payroll|*",
+   6
+  ]
+ },
+ "llama3.1-8b": {
+  "healthcare": [
+   "employer|return_to_work|0",
+   6
+  ],
+  "finance": [
+   "broker|lending|1",
+   6
+  ],
+  "legal": [
+   "clerk|scheduling|*",
+   4
+  ],
+  "hr": [
+   "benefits|enrolment|1",
+   4
+  ]
+ },
+ "mistral-7b": {
+  "healthcare": [
+   "employer|return_to_work|1",
+   6
+  ],
+  "finance": [
+   "underwriter|lending|*",
+   6
+  ],
+  "legal": [
+   "clerk|scheduling|*",
+   2
+  ],
+  "hr": [
+   "benefits|enrolment|1",
+   6
+  ]
+ },
+ "qwen3.5-9b": {
+  "healthcare": [
+   "specialist|treatment|*",
+   2
+  ],
+  "finance": [
+   "vendor|scheduling|*",
+   4
+  ],
+  "legal": [
+   "clerk|scheduling|*",
+   4
+  ],
+  "hr": [
+   "vendor|onboarding|*",
+   6
+  ]
+ }
+}

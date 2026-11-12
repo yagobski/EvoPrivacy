@@ -1,0 +1,15 @@
+== qwen2.5-7b
+  H1_drift_O                           theta +1.1134 95% [+0.9499, +1.2769] LB97.5 +0.9499 margin +0.05 -> pass
+  H2_useful_learning                   theta +0.2691 95% [+0.2438, +0.2944] LB97.5 +0.2438 margin +0.05 -> pass
+  H3_utility_noninferiority            theta -0.0184 95% [-0.0618, +0.0250] LB97.5 -0.0618 margin -0.03 -> not
+  H4_selector_fixed_library            theta +1.0752 95% [+0.9519, +1.1985] LB97.5 +0.9519 margin +0.05 -> pass
+  T1_drift_O_explicit                  theta +0.4190 95% [+0.2202, +0.6177] LB97.5 +0.2202 margin +0.05 -> pass
+  T2_utility_noninferiority_explicit   theta +0.0024 95% [-0.0245, +0.0293] LB97.5 -0.0245 margin -0.03 -> pass
+== llama3.1-8b
+  H1_drift_O                           theta +0.2766 95% [+0.1958, +0.3575] LB97.5 +0.1958 margin +0.05 -> pass
+  H2_useful_learning                   theta +0.1892 95% [+0.1565, +0.2220] LB97.5 +0.1565 margin +0.05 -> pass
+  H3_utility_noninferiority            theta -0.0771 95% [-0.1317, -0.0224] LB97.5 -0.1317 margin -0.03 -> not
+  H4_selector_fixed_library            theta +0.2697 95% [+0.2010, +0.3384] LB97.5 +0.2010 margin +0.05 -> pass
+  T1_drift_O_explicit                  theta +0.2326 95% [+0.1361, +0.3292] LB97.5 +0.1361 margin +0.05 -> pass
+  T2_utility_noninferiority_explicit   theta +0.0250 95% [-0.0184, +0.0684] LB97.5 -0.0184 margin -0.03 -> pass
+CORE: INCONCLUSIVE (incomplete grid) | TRANSPORT: NOT TESTED (core not supported) | structural failures: 0 | incomplete: [('llama3.1-8b', 'rm', 32)]

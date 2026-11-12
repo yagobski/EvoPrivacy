@@ -1,0 +1,28 @@
+[Mon Nov  9 22:53:30 EST 2026] confirm start; deadline Tue Nov 10 12:38:22 EST 2026
+[Mon Nov  9 22:53:30 EST 2026] qwen2.5-7b core start
+288 coroutines (0 done) config_sha=34d284ca4c1b61a26e9a code_sha=38bc761ea21486e9
+[  3764s] step=10 active=288 req=864 calls=18272 hits=2255
+done {'calls': 32600, 'cache_hits': 5186, 'gen_tokens': 1232560, 'prompt_tokens': 7694888, 'seconds': 14235.92248749733}
+[Tue Nov 10 02:51:35 EST 2026] qwen2.5-7b core end
+[Tue Nov 10 02:51:35 EST 2026] llama3.1-8b core start
+288 coroutines (0 done) config_sha=76aac940fbdb6451d356 code_sha=38bc761ea21486e9
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[  5212s] step=10 active=288 req=864 calls=18292 hits=2067
+done {'calls': 32592, 'cache_hits': 4754, 'gen_tokens': 1357084, 'prompt_tokens': 8568951, 'seconds': 24418.790540218353}
+[Tue Nov 10 09:39:30 EST 2026] llama3.1-8b core end
+[Tue Nov 10 09:39:30 EST 2026] qwen2.5-7b ctl start
+96 coroutines (0 done) config_sha=3fb2b23265a2decc60eb code_sha=38bc761ea21486e9
+done {'calls': 1188, 'cache_hits': 43, 'gen_tokens': 125312, 'prompt_tokens': 637782, 'seconds': 1445.8850405216217}
+[Tue Nov 10 10:03:41 EST 2026] qwen2.5-7b ctl end
+[Tue Nov 10 10:03:41 EST 2026] llama3.1-8b ctl start
+96 coroutines (0 done) config_sha=495c8f986e6ddec5f347 code_sha=38bc761ea21486e9
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+done {'calls': 1188, 'cache_hits': 49, 'gen_tokens': 114809, 'prompt_tokens': 698378, 'seconds': 8755.608738660812}
+[Tue Nov 10 12:29:42 EST 2026] llama3.1-8b ctl end
+[Tue Nov 10 12:29:43 EST 2026] qwen2.5-7b rm start
+32 coroutines (0 done) config_sha=1fac185c74e4cb378224 code_sha=38bc761ea21486e9
+[  8464s] step=10 active=32 req=96 calls=2048 hits=1231
+done {'calls': 3708, 'cache_hits': 1354, 'gen_tokens': 171353, 'prompt_tokens': 1199305, 'seconds': 10058.447783708572}
+[Tue Nov 10 15:17:31 EST 2026] qwen2.5-7b rm end
+[Tue Nov 10 15:17:31 EST 2026] ceiling: skip llama3.1-8b rm
+[Tue Nov 10 19:54:15 EST 2026] post-campaign: ceiling skip at llama rm; replication not run; r4_analyze run manually

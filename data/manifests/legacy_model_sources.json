@@ -1,0 +1,38 @@
+{
+  "qwen2.5-7b": {
+    "matching_cached_tokenizer_revisions": [],
+    "evidence": "Every installed tensor was reconstructed exactly from SHA256-verified upstream weights at the pinned revision using Metal affine 4-bit quantization. Tokenizer vocabulary and normalized merges also match. This is retrospective equivalence evidence; historical conversion logs and the original cache runtime were not recovered.",
+    "expected_base_repository": "Qwen/Qwen2.5-7B-Instruct",
+    "matching_tokenizer_vocabulary_revisions": [
+      "a09a35458c702b33eeacc393d103063234e8bc28"
+    ],
+    "verified_base_weight_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "weight_verification_manifest": "checkpoint_conversion_verification.json"
+  },
+  "llama3.1-8b": {
+    "matching_cached_tokenizer_revisions": [],
+    "evidence": "Every installed tensor was reconstructed exactly from SHA256-verified upstream weights at the pinned revision using Metal affine 4-bit quantization. Tokenizer vocabulary and normalized merges also match. This is retrospective equivalence evidence; historical conversion logs and the original cache runtime were not recovered.",
+    "expected_base_repository": "meta-llama/Llama-3.1-8B-Instruct",
+    "matching_tokenizer_vocabulary_revisions": [
+      "0e9e39f249a16976918f6564b8830bc894c89659"
+    ],
+    "verified_base_weight_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "weight_verification_manifest": "checkpoint_conversion_verification.json"
+  },
+  "mistral-7b": {
+    "matching_cached_tokenizer_revisions": [],
+    "evidence": "Every installed tensor was reconstructed exactly from SHA256-verified upstream weights at the pinned revision using Metal affine 4-bit quantization. Tokenizer vocabulary and normalized merges also match. This is retrospective equivalence evidence; historical conversion logs and the original cache runtime were not recovered.",
+    "expected_base_repository": "mistralai/Mistral-7B-Instruct-v0.3",
+    "matching_tokenizer_vocabulary_revisions": [
+      "c170c708c41dac9275d15a8fff4eca08d52bab71"
+    ],
+    "verified_base_weight_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "weight_verification_manifest": "checkpoint_conversion_verification.json"
+  },
+  "qwen2.5-32b": {
+    "matching_cached_tokenizer_revisions": [],
+    "evidence": "Vocabulary and normalized BPE merges match the listed source revision; this identifies the tokenizer, not the source weights. Original conversion provenance is unavailable. Exact installed converted checkpoint files are independently SHA256 inventoried.",
+    "expected_base_repository": "Qwen/Qwen2.5-32B-Instruct",
+    "matching_tokenizer_vocabulary_revisions": []
+  }
+}

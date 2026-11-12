@@ -1,0 +1,108 @@
+{
+  "recorded_at": "2026-11-06T06:00:08.563357+00:00",
+  "mlx": "0.32.4",
+  "backend": "Metal GPU",
+  "source_manifest_sha256": "abc0a05fde8bae8a13335607367997417092b8dd7c98f4f545091413793c19e7",
+  "models": {
+    "qwen2.5-7b": {
+      "repository": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "quantization": {
+        "group_size": 64,
+        "bits": 4,
+        "mode": "affine"
+      },
+      "upstream_files": {
+        "model-00001-of-00004.safetensors": {
+          "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+          "matches_public_lfs_metadata": true
+        },
+        "model-00002-of-00004.safetensors": {
+          "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+          "matches_public_lfs_metadata": true
+        },
+        "model-00003-of-00004.safetensors": {
+          "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+          "matches_public_lfs_metadata": true
+        },
+        "model-00004-of-00004.safetensors": {
+          "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+          "matches_public_lfs_metadata": true
+        }
+      },
+      "installed_weight_sha256": "f62c5c40a00383a28cc5ba618978baf21dd87f142d0cdbd9775d5900cdf1b80e",
+      "installed_config_sha256": "8191968e8581759fa2c30737a1aa5a6e29f138c9d4cbe727c973518dc13178b8",
+      "installed_tensor_count": 735,
+      "verified_tensor_count": 735,
+      "mismatched_tensors": [],
+      "unchecked_tensors": [],
+      "exact": true
+    },
+    "llama3.1-8b": {
+      "repository": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "quantization": {
+        "group_size": 64,
+        "bits": 4,
+        "mode": "affine"
+      },
+      "upstream_files": {
+        "model-00001-of-00004.safetensors": {
+          "sha256": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+          "matches_public_lfs_metadata": true
+        },
+        "model-00002-of-00004.safetensors": {
+          "sha256": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+          "matches_public_lfs_metadata": true
+        },
+        "model-00003-of-00004.safetensors": {
+          "sha256": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+          "matches_public_lfs_metadata": true
+        },
+        "model-00004-of-00004.safetensors": {
+          "sha256": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+          "matches_public_lfs_metadata": true
+        }
+      },
+      "installed_weight_sha256": "fe36d962309a5c379bc203996f56a6dde228652d0bb3ed78d4bf60dc9ea7da6c",
+      "installed_config_sha256": "c04abd4ff9e86be6468d19a40a217360b2a2e59c987e30e8fd9c32f0031fc040",
+      "installed_tensor_count": 743,
+      "verified_tensor_count": 743,
+      "mismatched_tensors": [],
+      "unchecked_tensors": [],
+      "exact": true
+    },
+    "mistral-7b": {
+      "repository": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "quantization": {
+        "group_size": 64,
+        "bits": 4,
+        "mode": "affine"
+      },
+      "upstream_files": {
+        "model-00001-of-00003.safetensors": {
+          "sha256": "ce6fb6f6f4d0183f4813cbf4ece24109da629a08d4210da46f77e1d8b0bd5c19",
+          "matches_public_lfs_metadata": true
+        },
+        "model-00002-of-00003.safetensors": {
+          "sha256": "8c0e72f148366b6a3709e002a98706a33d31aec8515090c856c95b2044f92ae0",
+          "matches_public_lfs_metadata": true
+        },
+        "model-00003-of-00003.safetensors": {
+          "sha256": "905dd405363e43d95779c1c1155a2dbfd36155914ae95dbd934e12e490cfb4ca",
+          "matches_public_lfs_metadata": true
+        }
+      },
+      "installed_weight_sha256": "0215691423554548dfea253201c5d99eda30c12e3f653ed5c8187c2e15ea6547",
+      "installed_config_sha256": "4eb3e4f69d3cff7d44deb1e463a168225c21e230b7a874af9fc2c76d35ed2d63",
+      "installed_tensor_count": 743,
+      "verified_tensor_count": 743,
+      "mismatched_tensors": [],
+      "unchecked_tensors": [],
+      "exact": true
+    }
+  },
+  "scope": "Retrospective exact reconstruction of every installed tensor from pinned, SHA256-verified upstream weight files. This does not recover historical conversion logs or establish the original cache runtime.",
+  "exact": true
+}

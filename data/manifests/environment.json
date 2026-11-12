@@ -1,0 +1,208 @@
+{
+  "recorded_at": "2026-11-06T08:28:17.663769+00:00",
+  "python": "3.12.14",
+  "platform": "Darwin",
+  "release": "27.0.0",
+  "architecture": "arm64",
+  "chip": "Apple M5 Max",
+  "memory_bytes": 137438953472,
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "checkpoints": {
+    "qwen2.5-7b": {
+      "chat_template.jinja": {
+        "bytes": 2507,
+        "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+      },
+      "config.json": {
+        "bytes": 951,
+        "sha256": "8191968e8581759fa2c30737a1aa5a6e29f138c9d4cbe727c973518dc13178b8"
+      },
+      "generation_config.json": {
+        "bytes": 243,
+        "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f"
+      },
+      "model.safetensors": {
+        "bytes": 4284346724,
+        "sha256": "f62c5c40a00383a28cc5ba618978baf21dd87f142d0cdbd9775d5900cdf1b80e"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 51751,
+        "sha256": "f9f584a2b6a076cc80b9aed5d3c0076f3dd22ef8b90030d6829785116ae95d30"
+      },
+      "tokenizer.json": {
+        "bytes": 11421892,
+        "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+      },
+      "tokenizer_config.json": {
+        "bytes": 728,
+        "sha256": "5aa5069e1b0c0d623ce38e0df387e506b843e5c4d612a36d2e79e46a400e6450"
+      }
+    },
+    "qwen2.5-32b": {
+      "README.md": {
+        "bytes": 229,
+        "sha256": "0fb2531e218d4c573a155480981a560e749759f2f785629b9814becad626d150"
+      },
+      "chat_template.jinja": {
+        "bytes": 2507,
+        "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+      },
+      "config.json": {
+        "bytes": 951,
+        "sha256": "736f01125fc488319e00194e69cb99c0a674e988bc373ab22e5792ff93a730ec"
+      },
+      "generation_config.json": {
+        "bytes": 242,
+        "sha256": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9"
+      },
+      "model-00001-of-00004.safetensors": {
+        "bytes": 5366583057,
+        "sha256": "492656549e07f62bc3b7fad266536e6942e1052324bd59279d50dfd486760fb8"
+      },
+      "model-00002-of-00004.safetensors": {
+        "bytes": 5335713350,
+        "sha256": "a2606d77143881895e3fd2074dada65edf324b93c4ad31724b971e8d549560ec"
+      },
+      "model-00003-of-00004.safetensors": {
+        "bytes": 5366642308,
+        "sha256": "db4fe6341bdb20f639388ee9824e48a572198079915f34c9fdbc987cbe8b2ed5"
+      },
+      "model-00004-of-00004.safetensors": {
+        "bytes": 2362540963,
+        "sha256": "193f05e697c6d3b4eb5b21ae9e0d1419de5e8c12cec72a0b3a1f77e169aec537"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 143058,
+        "sha256": "8ae48f398d91156dc01a99e58de936e4ddd94c0768f4d0e2e9537170aee60d0b"
+      },
+      "tokenizer.json": {
+        "bytes": 11421892,
+        "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+      },
+      "tokenizer_config.json": {
+        "bytes": 728,
+        "sha256": "5aa5069e1b0c0d623ce38e0df387e506b843e5c4d612a36d2e79e46a400e6450"
+      }
+    },
+    "llama3.1-8b": {
+      "chat_template.jinja": {
+        "bytes": 4614,
+        "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+      },
+      "config.json": {
+        "bytes": 1149,
+        "sha256": "c04abd4ff9e86be6468d19a40a217360b2a2e59c987e30e8fd9c32f0031fc040"
+      },
+      "generation_config.json": {
+        "bytes": 184,
+        "sha256": "189fb0c0d7fd8a527db217c0a60a0e013f0394cd8800f9697a666a9e75e5f7fd"
+      },
+      "model.safetensors": {
+        "bytes": 4517489554,
+        "sha256": "fe36d962309a5c379bc203996f56a6dde228652d0bb3ed78d4bf60dc9ea7da6c"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 52421,
+        "sha256": "c52bb36d705e0de3a96d4390414af9cc1a9eaf7f6e2e03b80af383e73e56f36f"
+      },
+      "tokenizer.json": {
+        "bytes": 17209920,
+        "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+      },
+      "tokenizer_config.json": {
+        "bytes": 323,
+        "sha256": "d847e242b593db5a7e1a6ae6cac7903c1a03adedad0a21b653796b23fb300458"
+      }
+    },
+    "mistral-7b": {
+      "chat_template.jinja": {
+        "bytes": 3959,
+        "sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826"
+      },
+      "config.json": {
+        "bytes": 853,
+        "sha256": "4eb3e4f69d3cff7d44deb1e463a168225c21e230b7a874af9fc2c76d35ed2d63"
+      },
+      "generation_config.json": {
+        "bytes": 116,
+        "sha256": "b4669f1b8f4185324bd9b12a69e85a1ad2289bc48111ef739cfaaea3bba6b0a9"
+      },
+      "model.safetensors": {
+        "bytes": 4077480732,
+        "sha256": "0215691423554548dfea253201c5d99eda30c12e3f653ed5c8187c2e15ea6547"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 52421,
+        "sha256": "67c6b4f6f9d6c62f80eb1599fbdd007e373e69c65ca013314adeda6ace7b56b9"
+      },
+      "tokenizer.json": {
+        "bytes": 3671968,
+        "sha256": "3e01771050ce4fba855c59ddb474c72ca1a3f2113a04727990155e3e47390764"
+      },
+      "tokenizer_config.json": {
+        "bytes": 491,
+        "sha256": "5fde640fc69e62832c6d43d735d4a332058840de381c3b52c225a616b41bdad0"
+      }
+    },
+    "qwen3.5-9b": {
+      "README.md": {
+        "bytes": 1954,
+        "sha256": "7cbe4c3e07a5465d52d60c94c71f8d578113550eb767d331553f9ca19538ce56"
+      },
+      "chat_template.jinja": {
+        "bytes": 7756,
+        "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      },
+      "config.json": {
+        "bytes": 3331,
+        "sha256": "a96942cb6a8a1d3f1d17514d81a1925d04362a6a3233b389d13012211baaa9f8"
+      },
+      "model-00001-of-00002.safetensors": {
+        "bytes": 5349771222,
+        "sha256": "a68b87558c6ef43f74c2bd63ce7e9092ceddc3101f3def0030774bae5f42aadd"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 600449850,
+        "sha256": "b0a770bf8469c7f3f18756a0e0283f1c1174344a83e059a4e483f6af4907352d"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 123592,
+        "sha256": "dd023913fb87cfdae27fb11dcf695117c925833796ccac3c64117d6652d8ff1e"
+      },
+      "preprocessor_config.json": {
+        "bytes": 390,
+        "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      },
+      "processor_config.json": {
+        "bytes": 1300,
+        "sha256": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b"
+      },
+      "tokenizer.json": {
+        "bytes": 19989343,
+        "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1139,
+        "sha256": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 385,
+        "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+      },
+      "vocab.json": {
+        "bytes": 6722759,
+        "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+      }
+    }
+  },
+  "caveat": "Retrospective inventory of currently installed checkpoints/runtime. Original September cache entries did not record software or checkpoint fingerprints. Their exact recorded outputs are reproducible; equivalence to fresh inference is not asserted."
+}

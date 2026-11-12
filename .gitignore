@@ -1,0 +1,17 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# build products and local-only material
+build/
+submission/
+archive/
+models/
+tools/bin/
+
+# SQLite side files
+*.sqlite-wal
+*.sqlite-shm

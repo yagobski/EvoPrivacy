@@ -1,0 +1,8 @@
+{
+  "repository": "mlx-community/Qwen3.5-9B-MLX-4bit",
+  "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "downloaded_at": "2026-11-05",
+  "mode": "text-only, enable_thinking=False",
+  "download_complete": true
+}

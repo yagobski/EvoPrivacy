@@ -1,0 +1,12 @@
+[Mon Nov  9 22:38:22 EST 2026] calib qwen2.5-7b start 1794281902
+6 coroutines (0 done) config_sha=dfe5590c998b7bb2d86f code_sha=29db75d0411a4f88
+[   141s] step=10 active=6 req=18 calls=392 hits=21
+done {'calls': 706, 'cache_hits': 68, 'gen_tokens': 38686, 'prompt_tokens': 206397, 'seconds': 402.9796063899994}
+[Mon Nov  9 22:45:07 EST 2026] calib qwen2.5-7b end 1794282307
+[Mon Nov  9 22:45:07 EST 2026] calib llama3.1-8b start 1794282307
+6 coroutines (0 done) config_sha=77520dcda39b1a55dd85 code_sha=29db75d0411a4f88
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[   148s] step=10 active=6 req=18 calls=392 hits=13
+done {'calls': 706, 'cache_hits': 54, 'gen_tokens': 35356, 'prompt_tokens': 223285, 'seconds': 409.4186873435974}
+[Mon Nov  9 22:52:00 EST 2026] calib llama3.1-8b end 1794282720
+[Mon Nov  9 22:52:00 EST 2026] R4 CALIB DONE
