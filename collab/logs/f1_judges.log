@@ -1,0 +1,42 @@
+[Thu Nov 12 00:20:46 EST 2026] judge gemma2-9b start 1794460846
+8240 judgments, 5638 distinct prompts
+[     0s] 512/8240 hits=512
+[     0s] 1024/8240 hits=1024
+[     0s] 1536/8240 hits=1536
+[     0s] 2048/8240 hits=2048
+[     0s] 2560/8240 hits=2560
+[     0s] 3072/8240 hits=3072
+[     0s] 3584/8240 hits=3584
+[     0s] 4096/8240 hits=4096
+[     0s] 4608/8240 hits=4608
+[     0s] 5120/8240 hits=5120
+[     0s] 5632/8240 hits=5632
+[     0s] 6144/8240 hits=6144
+[     0s] 6656/8240 hits=6656
+[     0s] 7168/8240 hits=7168
+[    50s] 7680/8240 hits=7416
+[   129s] 8192/8240 hits=7476
+[   135s] 8240/8240 hits=7499
+done {'calls': 8240, 'cache_hits': 7499, 'gen_tokens': 2899, 'prompt_tokens': 169676, 'seconds': 132.0262839794159}
+[Thu Nov 12 00:23:02 EST 2026] judge gemma2-9b end 1794460982
+[Thu Nov 12 00:23:02 EST 2026] judge qwen2.5-32b start 1794460982
+8240 judgments, 5638 distinct prompts
+[   246s] 512/8240 hits=0
+[   497s] 1024/8240 hits=40
+[   747s] 1536/8240 hits=210
+[   977s] 2048/8240 hits=270
+[  1180s] 2560/8240 hits=424
+[  1392s] 3072/8240 hits=529
+[  1606s] 3584/8240 hits=698
+[  1841s] 4096/8240 hits=731
+[  2077s] 4608/8240 hits=815
+[  2289s] 5120/8240 hits=989
+[  2521s] 5632/8240 hits=1090
+[  2734s] 6144/8240 hits=1266
+[  2974s] 6656/8240 hits=1292
+[  3199s] 7168/8240 hits=1465
+[  3434s] 7680/8240 hits=1539
+[  3631s] 8192/8240 hits=1599
+[  3646s] 8240/8240 hits=1622
+done {'calls': 8240, 'cache_hits': 1622, 'gen_tokens': 8561, 'prompt_tokens': 1871433, 'seconds': 3638.0862963199615}
+[Thu Nov 12 01:23:49 EST 2026] judge qwen2.5-32b end 1794464629

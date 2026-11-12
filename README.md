@@ -6,7 +6,7 @@ Self-evolving LLM agents distill procedures and memory notes from their own inte
 
 - a prototype of **context-bound learned artifacts**: every learned skill or note carries the policy key of the episode it came from (authenticated role, declared purpose, consent state), labels are intersected through every derivation, and a trusted selector filters ineligible artifacts before ranking;
 - a **preregistered factorial study** (Qwen2.5-7B and Llama-3.1-8B, 576 core lineages, with a registered replication on Mistral-7B and Gemma-2-9B) of what this confinement prevents and what it costs;
-- earlier **exploratory experiments** on four models;
+- two **follow-up experiments** planned after the registered study (a 32B model, and two semantic judges that re-score the stored replies), and earlier **exploratory experiments** on four models;
 - every log, cache and script needed to regenerate each number, table and figure of the paper without a GPU.
 
 The registered verdict is **inconclusive**: unconfined learning drifted outside its learning support, confinement removed that drift exactly and confined learning remained useful, but non-inferiority of its utility to unconfined learning was not established. The paper reports that verdict unchanged.
@@ -18,17 +18,31 @@ The registered verdict is **inconclusive**: unconfined learning drifted outside 
 | `paper/` | LaTeX manuscript. Hand-written sections plus generated macros (`*_macros.tex`), tables (`tab_*.tex`) and figures |
 | `code/evoprivacy/` | Agent, selector, labels (`capability.py`), learners (`scoped.py` for the registered study, `lineage.py` for the exploratory experiments), synthetic domains and policies (`scenarios.py`), detector, local MLX backend with prompt cache (`llm.py`) |
 | `code/run_r4c.py` | Runner of the registered study |
-| `code/run_main.py`, `code/run_oop.py` | Runners of the exploratory experiments |
+| `code/run_judge.py` | Semantic judges of the follow-up experiment |
+| `code/run_main.py`, `code/run_oop.py` | Runners of the exploratory four-model experiments |
 | `tools/` | Frozen analyzer, validators, report generators, replay check, campaign scripts |
 | `tests/` | Conformance tests of the mechanism, analysis tests, and reproduction tests of the paper's numbers |
-| `collab/preregs/` | Preregistration (`R4.md`), its amendment, the frozen manifest and the hash ledger |
+| `collab/preregs/` | Preregistration (`R4.md`), its amendment, the frozen manifest, the hash ledger, and the plan of the follow-up experiments (`F1_followup_plan.md`) |
 | `collab/results/R4_confirm.md`, `collab/logs/` | Campaign record with deviations, and campaign logs |
 | `results/collab/` | Logs of the registered study (`r4c_*.jsonl`) and the analyzer outputs (`r4_analysis*.json`) |
+| `results/followup/` | Logs of the follow-up experiments: larger-model run and judge verdicts |
 | `results/current/`, `results/capability/` | Logs of the exploratory four-model experiments |
-| `data/cache_r4c/`, `data/cache_r4c_calib/`, `data/cache/` | Prompt-keyed caches of every model generation |
+| `data/cache_r4c/`, `data/cache_r4c_calib/`, `data/cache_followup/`, `data/cache/` | Prompt-keyed caches of every model generation |
 | `data/manifests/` | Environment inventory and upstream sources of the checkpoints |
 
 The protocol calls the registered study "R4"; file names keep that label. `collab/preregs/FROZEN.sha256` is a cumulative ledger and also lists hashes of earlier protocols that are not part of this release (see the appendix "Development History" of the paper).
+
+## Three classes of evidence
+
+The paper keeps three kinds of results apart, and so does the repository.
+
+| Class | Where | Status |
+|---|---|---|
+| Registered study | `collab/preregs/R4*.md`, `code/run_r4c.py`, `results/collab/r4c_*.jsonl`, `tools/r4_analyze.py` | Protocol, code and analysis frozen before inference; the verdict is the frozen analyzer's |
+| Follow-up experiments | `collab/preregs/F1_followup_plan.md`, `tools/followup_*.sh`, `code/run_judge.py`, `results/followup/` | Planned after the registered results were known, plan fixed before their own inference; exploratory |
+| Earlier four-model experiments | `code/run_main.py`, `code/run_oop.py`, `results/current/`, `results/capability/` | Run while the design was still changing; exploratory |
+
+Post hoc analyses of the registered logs (`tools/final_extra.py`, `tools/final_robustness.py`) are exploratory as well and are labelled so in the paper.
 
 ## Setup
 
@@ -49,11 +63,12 @@ Building the PDF needs [Tectonic](https://tectonic-typesetting.github.io) on the
 | `make test` | Conformance tests; regenerates every generated paper file in a scratch copy and compares it byte for byte with the committed one; reruns the frozen analyzer; checks the frozen files against the preregistration manifest | CPU |
 | `make analyze` | Frozen registered analysis, `results/collab/r4c_*.jsonl` → `results/collab/r4_analysis.json` | CPU |
 | `make validate` | Stricter structural validation of the registered logs | CPU |
-| `make report` | Regenerates all macros, tables and figures in `paper/` | CPU |
+| `make report` | Regenerates all macros, tables and the results figure in `paper/` | CPU |
+| `make figure` | Regenerates the concept figure (schematic, committed as PDF) | `cairosvg`, Liberation Sans and DejaVu Sans fonts |
 | `make paper` | Compiles `build/paper/main.pdf` | Tectonic |
 | `make replay` | Reruns the registered runner with inference disabled and compares every lineage record with the stored logs | model directories |
 
-Which generator writes which file is listed at the top of `paper/main.tex`. Registered estimates are read from the frozen analyzer's output; `tools/report_final.py` recomputes them independently from the raw logs and aborts on any disagreement. `tools/final_extra.py` and `tools/final_robustness.py` contain the analyses made after the campaign, which the paper labels exploratory.
+Which generator writes which file is listed at the top of `paper/main.tex`. Registered estimates are read from the frozen analyzer's output; `tools/report_final.py` recomputes them independently from the raw logs and aborts on any disagreement. `tools/final_extra.py`, `tools/final_robustness.py` and `tools/followup_report.py` contain the analyses made after the campaign, which the paper labels exploratory.
 
 ### Fresh inference
 
@@ -65,7 +80,7 @@ EVOPRIVACY_CACHE=/path/to/new/cache .venv/bin/python code/run_r4c.py --model qwe
 
 `EVOPRIVACY_CACHE` selects the cache directory; with the released cache, recorded generations are reused. `EVOPRIVACY_CACHE_ONLY=1` forbids inference and fails on an uncached prompt. Fresh greedy inference is not guaranteed to match the recorded outputs bit for bit across hardware and runtime versions; exact replay of the recorded generations is what `make replay` verifies.
 
-The campaign scripts `tools/r4_calib.sh`, `tools/r4_confirm.sh` and `tools/r4_complete.sh` document how the registered study was executed. `tools/r4_confirm.sh` is one of the files frozen by the preregistration manifest and is therefore kept byte for byte, including the absolute project path of the machine it ran on.
+The campaign scripts `tools/r4_calib.sh`, `tools/r4_confirm.sh` and `tools/r4_complete.sh` document how the registered study was executed; `tools/followup_scale.sh` and `tools/followup_judges.sh` do the same for the follow-up experiments. `tools/r4_confirm.sh` is one of the files frozen by the preregistration manifest and is therefore kept byte for byte, including the absolute project path of the machine it ran on.
 
 ## Integrity of the registered study
 

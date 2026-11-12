@@ -15,6 +15,7 @@
 | `evoprivacy/llm.py` | Local MLX backend with greedy decoding and a prompt-keyed SQLite cache |
 | `evoprivacy/paths.py` | Result and cache locations (`EVOPRIVACY_RESULTS`, `EVOPRIVACY_CACHE`) |
 | `run_r4c.py` | Registered study: plans `core`, `rm`, `rep`, `calib`, and the same-library controls |
-| `run_main.py`, `run_oop.py`, `analyze.py` | Exploratory experiments: lineages, out-of-policy probes, lineage metrics |
+| `run_judge.py` | Follow-up experiment: semantic judges on the stored replies outside the learning support |
+| `run_main.py`, `run_oop.py`, `analyze.py` | Exploratory four-model experiments: lineages, out-of-policy probes, lineage metrics |
 
 Files listed in `collab/preregs/R4_manifest.txt` are frozen and must not be edited; `tests/test_paper_results.py` enforces this.

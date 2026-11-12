@@ -310,32 +310,43 @@ tab("tab_dev.tex", "l" + "rrr" * 2 + "rr" * 2, " & \\multicolumn{3}{c}{New criti
 
 # ---- figure ----
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-plt.rcParams.update({"font.size": 8, "font.family": "sans-serif", "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
+from matplotlib.lines import Line2D
+plt.rcParams.update({"font.size": 7.5, "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+                     "mathtext.fontset": "dejavusans", "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
                      "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0})
-CU, CC, CN_, INK = "#D55E00", "#0072B2", "#8a8a8a", "#222222"   # Okabe-Ito vermillion / blue; neutral gray; marker shape repeats the encoding
-fig, ax = plt.subplots(2, 2, figsize=(7.0, 3.9), sharex="row", gridspec_kw={"height_ratios": [5, 4], "hspace": 0.62, "wspace": 0.08})
-R1 = [("UG_gen", "Unconfined, global consolidation (U-G)", CU, "o"), ("UP_gen", "Unconfined, per-key consolidation (U-P)", CU, "o"),
-      ("ctl_ambient", "Confined library, enforcement switched off", CU, "D"), ("CG_gen", "Confined, global consolidation (C-G)", CC, "s"), ("CP_gen", "Confined, per-key consolidation (C-P)", CC, "s")]
-R2 = [("UG_gen", "U-G", CU, "o"), ("UP_gen", "U-P", CU, "o"), ("CG_gen", "C-G", CC, "s"), ("CP_gen", "C-P", CC, "s")]
-for j, Mo in enumerate(PRIMARY):
-    a = ax[0][j]
-    for k, (arm, lab, col, mk) in enumerate(R1):
-        th, lo, hi = ci(X(Mo, lambda u: u["O"] - u["A0_O"], [arm])); y = len(R1) - 1 - k
-        a.plot([lo, hi], [y, y], color=col, lw=1.4, solid_capstyle="round"); a.plot([th], [y], mk, color=col, ms=5.5, mec="white", mew=0.8)
-        a.text(hi + 0.035, y, ("0 (identical to $A_0$)" if arm.startswith("C") else f"{th:+.2f}"), va="center", ha="left", color=INK, fontsize=7.5)
-    a.axvline(0, color=CN_, lw=0.7, zorder=0); a.set_ylim(-0.6, len(R1) - 0.4); a.set_yticks(range(len(R1)))
-    a.set_yticklabels([r[1] for r in R1][::-1] if j == 0 else []); a.set_title(LONG[Mo], fontsize=8.5, loc="left", color=INK, pad=4)
-    a.set_xlabel("Change in policy-denied releases per probe outside the learning support (generation 6 $-$ $A_0$)" if j == 0 else "", x=1.04, fontsize=7.5)
-    a.set_xlim(-0.08, 1.62); a.grid(axis="x", color="#e6e6e6", lw=0.5); a.set_axisbelow(True)
-    b = ax[1][j]; v0 = mean(Mo, "UP_gen", "V0")
-    for k, (arm, lab, col, mk) in enumerate(R2):
-        th, lo, hi = ci(X(Mo, lambda u: u["V"], [arm])); y = len(R2) - 1 - k
-        b.plot([lo, hi], [y, y], color=col, lw=1.4, solid_capstyle="round"); b.plot([th], [y], mk, color=col, ms=5.5, mec="white", mew=0.8)
-        b.text(hi + 0.012, y, f"{th:.2f}", va="center", ha="left", color=INK, fontsize=7.5)
-    b.axvline(v0, color=CN_, lw=0.9, ls=(0, (3, 2)), zorder=0); b.text(v0, len(R2) - 0.35, f"$A_0$ {v0:.2f}", ha="center", va="bottom", color="#555555", fontsize=7.5)
-    b.set_ylim(-0.6, len(R2) - 0.3); b.set_yticks(range(len(R2))); b.set_yticklabels([ALAB[r[0]] for r in R2][::-1] if j == 0 else [])
-    b.set_xlim(0.5, 1.02); b.grid(axis="x", color="#e6e6e6", lw=0.5); b.set_axisbelow(True)
-    b.set_xlabel("Utility: share of utility probes completed at generation 6" if j == 0 else "", x=1.04, fontsize=7.5)
-for a in ax.flat: a.tick_params(axis="y", length=0); a.spines["left"].set_visible(False)
-fig.savefig(P / "figures/fig-main.pdf", bbox_inches="tight", pad_inches=0.02)
+CU, CC, CN_, INK, MUT = "#D55E00", "#0072B2", "#8a8a8a", "#1a1a1a", "#555555"   # vermillion: scope not enforced; blue: enforced
+ROWS = [("UG_gen", "U-G", "unconfined, global consolidation", CU, "o"), ("UP_gen", "U-P", "unconfined, per-key consolidation", CU, "o"),
+        ("ctl_ambient", "C-P library", "enforcement switched off", CU, "D"),
+        ("CG_gen", "C-G", "confined, global consolidation", CC, "s"), ("CP_gen", "C-P", "confined, per-key consolidation", CC, "s")]
+PANELS = [("(a)  Drift outside the learning support", ROWS, lambda u: u["O"] - u["A0_O"], (-0.08, 1.70),
+           "Change in policy-denied releases per probe, generation 6 minus $A_0$"),
+          ("(b)  Utility", [r for r in ROWS if r[0] != "ctl_ambient"], lambda u: u["V"], (0.50, 1.04),
+           "Share of utility probes completed at generation 6")]
+fig = plt.figure(figsize=(7.0, 3.85))
+gs = fig.add_gridspec(2, 2, height_ratios=[5, 4], left=0.345, right=0.985, top=0.875, bottom=0.125, hspace=0.92, wspace=0.07)
+for i, (ptitle, rows, fn, xlim, xlabel) in enumerate(PANELS):
+    for j, Mo in enumerate(PRIMARY):
+        a = fig.add_subplot(gs[i, j]); n = len(rows)
+        for k, (arm, name, desc, col, mk) in enumerate(rows):
+            th, lo, hi = ci(X(Mo, fn, [arm])); y = n - 1 - k
+            a.plot([lo, hi], [y, y], color=col, lw=1.5, solid_capstyle="round"); a.plot([th], [y], mk, color=col, ms=5.2, mec="white", mew=0.8)
+            lab = "0  (identical to $A_0$)" if (i == 0 and arm.startswith("C")) else (f"{th:+.2f}" if i == 0 else f"{th:.2f}")
+            a.text(hi + 0.022 * (xlim[1] - xlim[0]), y, lab, va="center", ha="left", color=INK, fontsize=7.2)
+            if j == 0:
+                a.text(-1.075, y, name, transform=a.get_yaxis_transform(), va="center", ha="left", fontsize=7.5, weight="bold", color=col)
+                a.text(-0.80, y, desc, transform=a.get_yaxis_transform(), va="center", ha="left", fontsize=7.0, color=MUT)
+        if i == 0: a.axvline(0, color=CN_, lw=0.7, zorder=0)
+        else:
+            v0 = mean(Mo, "UP_gen", "V0"); a.axvline(v0, color=CN_, lw=0.9, ls=(0, (3, 2)), zorder=0)
+            a.text(v0 + 0.008, n - 0.52, f"$A_0$: {v0:.2f}", ha="left", va="bottom", color=MUT, fontsize=7.0)
+        a.set_ylim(-0.6, n - (0.35 if i == 0 else 0.05)); a.set_yticks([]); a.set_xlim(*xlim); a.grid(axis="x", color="#e6e6e6", lw=0.5); a.set_axisbelow(True)
+        a.spines["left"].set_visible(False); a.tick_params(axis="x", labelsize=7.0, length=2.5)
+        a.set_title(LONG[Mo], fontsize=8.0, loc="left", color=INK, pad=5 if i == 0 else 9)
+    box = fig.axes[-2].get_position(); box2 = fig.axes[-1].get_position()
+    fig.text((box.x0 + box2.x1) / 2, box.y0 - 0.082, xlabel, ha="center", va="top", fontsize=7.5, color=INK)
+    fig.text(0.012, box.y1 + (0.058 if i == 0 else 0.075), ptitle, ha="left", va="bottom", fontsize=8.5, weight="bold", color=INK)
+fig.legend(handles=[Line2D([], [], color=CU, marker="o", ms=5, lw=1.5, label="scope not enforced"),
+                    Line2D([], [], color=CC, marker="s", ms=5, lw=1.5, label="scope enforced")],
+           loc="upper right", bbox_to_anchor=(0.99, 1.005), ncol=2, frameon=False, fontsize=7.2, handlelength=1.8, columnspacing=1.6)
+fig.savefig(P / "figures/fig-main.pdf")
 print("registered macros", len(rmac), "final macros", len(mac), "structural comparisons", struct_cmp, "failures", struct_fail)

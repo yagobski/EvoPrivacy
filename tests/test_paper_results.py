@@ -19,8 +19,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper"
-GENERATED_MACROS = ["cap_macros.tex", "text_macros.tex", "r4_macros.tex", "final_macros.tex", "extra_macros.tex", "robust_macros.tex"]
-GENERATORS = ["tools/report_capability.py", "tools/report_final.py", "tools/final_extra.py", "tools/final_robustness.py"]
+GENERATED_MACROS = ["cap_macros.tex", "text_macros.tex", "r4_macros.tex", "final_macros.tex", "extra_macros.tex", "robust_macros.tex",
+                    "followup_macros.tex"]
+GENERATORS = ["tools/report_capability.py", "tools/report_final.py", "tools/final_extra.py", "tools/final_robustness.py",
+              "tools/followup_report.py"]
 DEFINITION = re.compile(r"\\(?:newcommand|renewcommand|providecommand)\*?\s*\{?\s*\\([A-Za-z]+)")
 # TeX, package and class commands used by the hand-written sources. A result command that is not generated
 # must fail the test instead of being filtered out, so this list contains no result names.
@@ -30,7 +32,7 @@ TEX_COMMANDS = set("""
     footnotesize graphicspath in includegraphics input item kappa keywords label le linewidth maketitle mathcal
     mathrm midrule multicolumn neq newcommand newtheorem notin not omega paragraph qquad quad ref resizebox section
     setcopyright settopmatter sigma small subsection subseteq text textbf texttt textwidth theoremstyle times
-    title toprule usepackage xspace approx
+    title toprule usepackage xspace approx ccsdesc cdot footnote
 """.split())
 
 

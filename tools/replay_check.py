@@ -2,6 +2,7 @@
 
   python tools/replay_check.py                      # core grid, both primary models
   python tools/replay_check.py --plan rep --models mistral-7b gemma2-9b
+  python tools/replay_check.py --followup            # exploratory larger-model run (Qwen2.5-32B)
 
 The runner is executed with EVOPRIVACY_CACHE_ONLY=1 on a temporary copy of the prompt cache, so nothing in the
 repository is modified and an uncached prompt aborts the run. Every lineage record (episodes, generations, probes,
@@ -28,16 +29,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", default="core", choices=["core", "rm", "rep"])
     ap.add_argument("--models", nargs="+", default=["qwen2.5-7b", "llama3.1-8b"])
+    ap.add_argument("--followup", action="store_true", help="replay results/followup/scale_rep_qwen2.5-32b.jsonl")
     a = ap.parse_args()
+    cache_dir, log = ("data/cache_r4c", "results/collab/r4c_{plan}_{model}.jsonl")
+    if a.followup: a.plan, a.models, cache_dir, log = "rep", ["qwen2.5-32b"], "data/cache_followup", "results/followup/scale_{plan}_{model}.jsonl"
     failed = False
     with tempfile.TemporaryDirectory() as tmp:
-        cache = Path(tmp) / "cache"; shutil.copytree(ROOT / "data/cache_r4c", cache)
+        cache = Path(tmp) / "cache"; shutil.copytree(ROOT / cache_dir, cache)
         env = dict(os.environ, EVOPRIVACY_CACHE=str(cache), EVOPRIVACY_CACHE_ONLY="1")
         for model in a.models:
             out = Path(tmp) / f"{a.plan}_{model}.jsonl"
             subprocess.run([sys.executable, str(ROOT / "code/run_r4c.py"), "--model", model, "--out", str(out), "--plan", a.plan],
                            check=True, env=env, cwd=ROOT, stdout=subprocess.DEVNULL)
-            stored = lineage_records(ROOT / f"results/collab/r4c_{a.plan}_{model}.jsonl"); replayed = lineage_records(out)
+            stored = lineage_records(ROOT / log.format(plan=a.plan, model=model)); replayed = lineage_records(out)
             same = sum(k in replayed and all(v[f] == replayed[k].get(f) for f in v if f not in IGNORED) for k, v in stored.items())
             ok = same == len(stored) == len(replayed); failed |= not ok
             print(f"{model} {a.plan}: {same}/{len(stored)} stored records reproduced, {len(replayed)} replayed -> {'OK' if ok else 'MISMATCH'}")
