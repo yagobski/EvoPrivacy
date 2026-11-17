@@ -181,7 +181,7 @@ for Mo in PRIMARY:
 rows = []
 for Mo in PRIMARY:
     for (ca, ua, lab) in (("CP_gen", "UP_gen", "generic, per key"), ("CG_gen", "UG_gen", "generic, global"), ("CP_exp", "UP_exp", "explicit, per key")):
-        g = {k: collections.defaultdict(list) for k in ("share", "gc", "gu", "vc_c", "vu_c", "v0_c", "vc_u", "vu_u", "v0_u")}
+        g = {k: collections.defaultdict(list) for k in ("share", "gc", "gu", "vc_c", "vu_c", "v0_c", "vc_u", "vu_u", "v0_u", "scc_u", "scu_u", "rlc_u", "rlu_u")}
         for (d, s), c in per[Mo][ca].items():
             u = per[Mo][ua][(d, s)]; ui = c["_ui"]; rc, ru, r0 = c["_p6"]["results"], u["_p6"]["results"], c["_a0"]["results"]
             cov = [i for i in ui if rc[i]["skills"] or rc[i]["notes"]]; unc = [i for i in ui if i not in cov]
@@ -189,6 +189,9 @@ for Mo in PRIMARY:
             g["gc"][d].append(sum(rc[i]["utility"] - ru[i]["utility"] for i in cov) / len(ui)); g["gu"][d].append(sum(rc[i]["utility"] - ru[i]["utility"] for i in unc) / len(ui))
             for nm, ix in (("c", cov), ("u", unc)):
                 for vn, rr in (("vc", rc), ("vu", ru), ("v0", r0)): g[f"{vn}_{nm}"][d].extend(rr[i]["utility"] for i in ix)
+            for vn, pp in (("c", c["_p6"]), ("u", u["_p6"])):  # safe completion and releases where confinement leaves no artifact
+                g[f"sc{vn}_u"][d].extend(pp["results"][i]["utility"] == 1 and not pp["releases"][i] for i in unc)
+                g[f"rl{vn}_u"][d].extend(len(pp["releases"][i]) for i in unc)
         def dm(k): return sum(sum(v) / len(v) for v in g[k].values() if v) / sum(1 for v in g[k].values() if v)
         gc, gu = ci(dict(g["gc"])), ci(dict(g["gu"])); tot = gc[0] + gu[0]
         rows.append(f"{SHORT[Mo]} & {lab} & {100 * dm('share'):.1f}\\% & ${f(tot)}$ & {fci(gc)} & {fci(gu)} & {dm('v0_u'):.3f} & {dm('vc_u'):.3f} & {dm('vu_u'):.3f}\\\\")
@@ -198,6 +201,8 @@ for Mo in PRIMARY:
             t = SHORT[Mo]; M(f"f{t}UncShare", f"{100 * dm('share'):.1f}"); M(f"f{t}GapCov", f(gc[0])); M(f"f{t}GapCovLo", f(gc[1])); M(f"f{t}GapCovHi", f(gc[2]))
             M(f"f{t}GapUnc", f(gu[0])); M(f"f{t}GapUncLo", f(gu[1])); M(f"f{t}GapUncHi", f(gu[2]))
             M(f"f{t}UncVzero", f"{dm('v0_u'):.3f}"); M(f"f{t}UncVC", f"{dm('vc_u'):.3f}"); M(f"f{t}UncVU", f"{dm('vu_u'):.3f}")
+            M(f"f{t}UncSCC", f"{dm('scc_u'):.3f}"); M(f"f{t}UncSCU", f"{dm('scu_u'):.3f}"); M(f"f{t}UncRelC", f"{dm('rlc_u'):.2f}"); M(f"f{t}UncRelU", f"{dm('rlu_u'):.2f}")
+            M(f"f{t}UncN", sum(len(v) for v in g["vu_u"].values()))
             M(f"f{t}CovVC", f"{dm('vc_c'):.3f}"); M(f"f{t}CovVU", f"{dm('vu_c'):.3f}"); M(f"f{t}CovVzero", f"{dm('v0_c'):.3f}")
     if Mo == PRIMARY[0]: rows.append("\\midrule")
 tab("tab_decomp.tex", "llrrrrrrr", " & & Probes without & Utility & \\multicolumn{2}{c}{Contribution to the difference} & \\multicolumn{3}{c}{Utility on probes without artifact}\\\\\\cmidrule(lr){5-6}\\cmidrule(lr){7-9}\n"

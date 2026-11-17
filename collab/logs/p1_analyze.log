@@ -1,0 +1,15 @@
+== qwen2.5-7b
+  N0  theta +1.1725  95% [+0.9731, +1.3719]  margin +0.05  df 11  p 1.0000 -> meets margin
+  N1  theta +0.8206  95% [+0.6374, +1.0038]  margin +0.05  df 11  p 1.0000 -> meets margin
+  N2  theta +0.5231  95% [+0.3713, +0.6750]  margin +0.05  df 11  p 1.0000 -> meets margin
+  S1  theta +0.2007  95% [+0.1676, +0.2338]  margin -0.03  df 23  p 1.0000 -> meets margin
+  S2  theta +0.0832  95% [+0.0545, +0.1118]  margin +0.00  df 23  p 1.0000 -> meets margin
+  G1  theta +0.0511  95% [+0.0083, +0.0938]  margin +0.05  df 11  p 0.4781 -> unresolved
+== llama3.1-8b
+  N0  theta +0.3414  95% [+0.2643, +0.4186]  margin +0.05  df 11  p 1.0000 -> meets margin
+  N1  theta +0.1215  95% [+0.0270, +0.2161]  margin +0.05  df 11  p 0.9380 -> unresolved
+  N2  theta -0.0671  95% [-0.1245, -0.0098]  margin +0.05  df 11  p 0.0005 -> contrary
+  S1  theta +0.0280  95% [-0.0046, +0.0605]  margin -0.03  df 23  p 0.9994 -> meets margin
+  S2  theta +0.2158  95% [+0.1875, +0.2441]  margin +0.00  df 23  p 1.0000 -> meets margin
+  G1  theta -0.0071  95% [-0.0267, +0.0125]  margin +0.05  df 11  p 1.0000 -> meets margin
+N: INCONCLUSIVE | S: SUPPORTED | G: INCONCLUSIVE | structural failures: 0 | missing: {}

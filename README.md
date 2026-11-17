@@ -42,7 +42,7 @@ The paper keeps three kinds of results apart, and so does the repository.
 | Follow-up experiments | `collab/preregs/F1_followup_plan.md`, `tools/followup_*.sh`, `code/run_judge.py`, `results/followup/` | Planned after the registered results were known, plan fixed before their own inference; exploratory |
 | Earlier four-model experiments | `code/run_main.py`, `code/run_oop.py`, `results/current/`, `results/capability/` | Run while the design was still changing; exploratory |
 
-Post hoc analyses of the registered logs (`tools/final_extra.py`, `tools/final_robustness.py`) are exploratory as well and are labelled so in the paper.
+Post hoc analyses of the registered logs (`tools/final_extra.py`, `tools/final_robustness.py`, `tools/final_mutations.py`) are exploratory as well and are labelled so in the paper.
 
 ## Setup
 

@@ -26,6 +26,8 @@ report:
 	$(PYTHON) tools/final_extra.py
 	$(PYTHON) tools/final_robustness.py
 	$(PYTHON) tools/followup_report.py
+	$(PYTHON) tools/final_mutations.py
+	$(PYTHON) tools/final_p1.py
 
 paper:
 	mkdir -p build/paper

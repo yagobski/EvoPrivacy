@@ -1,0 +1,67 @@
+2026-11-16 09:58:01 waiting for AC power (P1 does not run on battery)
+2026-11-16 10:28:02 waiting for AC power (P1 does not run on battery)
+2026-11-16 10:58:03 waiting for AC power (P1 does not run on battery)
+2026-11-16 11:28:04 waiting for AC power (P1 does not run on battery)
+2026-11-16 11:50:04 AC power: starting calibration
+=== Mon Nov 16 11:50:04 EST 2026 qwen2.5-7b calib
+4 coroutines (0 done) config_sha=53ed0c30847afa9219be code_sha=7ac9fee1c5875434
+[    99s] step=10 active=4 req=12 calls=268 hits=6 budget=0.03h
+done complete {'calls': 496, 'cache_hits': 30, 'gen_tokens': 27607, 'prompt_tokens': 158163, 'seconds': 314.8733513355255} budget 0.09h
+=== Mon Nov 16 11:55:22 EST 2026 llama3.1-8b calib
+4 coroutines (0 done) config_sha=2e428152fe8c16250ad0 code_sha=7ac9fee1c5875434
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[   117s] step=10 active=4 req=12 calls=272 hits=2 budget=0.12h
+done complete {'calls': 500, 'cache_hits': 48, 'gen_tokens': 20942, 'prompt_tokens': 164358, 'seconds': 267.2798128128052} budget 0.16h
+{"seconds": 586.2784017082304, "ceiling": 50400, "updated": 1794848392.7918851}
+2026-11-16 11:59:52 calibration used 586s; projected confirmation 43238s; ceiling 50400s
+2026-11-16 11:59:52 starting confirmation
+=== Mon Nov 16 11:59:52 EST 2026 qwen2.5-7b main
+192 coroutines (0 done) config_sha=4c0bd1bcc4d4eb2d269d code_sha=7ac9fee1c5875434
+[  2801s] step=10 active=192 req=576 calls=12374 hits=3071 budget=0.94h
+done complete {'calls': 22428, 'cache_hits': 5069, 'gen_tokens': 956398, 'prompt_tokens': 5338471, 'seconds': 11331.35805106163} budget 3.32h
+=== Mon Nov 16 15:09:20 EST 2026 llama3.1-8b main
+192 coroutines (0 done) config_sha=f0b67059148911b88cb4 code_sha=7ac9fee1c5875434
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[  3071s] step=10 active=192 req=576 calls=12364 hits=3028 budget=4.17h
+done complete {'calls': 22408, 'cache_hits': 5009, 'gen_tokens': 970316, 'prompt_tokens': 5759033, 'seconds': 11644.780300855637} budget 6.56h
+=== Mon Nov 16 18:24:06 EST 2026 qwen2.5-7b text
+48 coroutines (0 done) config_sha=b1af954f0ee1ad0c0513 code_sha=7ac9fee1c5875434
+[   811s] step=10 active=48 req=144 calls=3088 hits=1966 budget=6.79h
+done complete {'calls': 5600, 'cache_hits': 2186, 'gen_tokens': 261319, 'prompt_tokens': 2280976, 'seconds': 3226.956974506378} budget 7.46h
+=== Mon Nov 16 19:18:07 EST 2026 qwen2.5-7b views
+96 coroutines (0 done) config_sha=5ee4f9eac149c842f5ee code_sha=7ac9fee1c5875434
+done complete {'calls': 648, 'cache_hits': 0, 'gen_tokens': 78984, 'prompt_tokens': 602388, 'seconds': 909.9982314109802} budget 7.71h
+=== Mon Nov 16 19:33:21 EST 2026 llama3.1-8b text
+48 coroutines (0 done) config_sha=a1335d593474b60945de code_sha=7ac9fee1c5875434
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[   907s] step=10 active=48 req=144 calls=3094 hits=1948 budget=7.97h
+done complete {'calls': 5612, 'cache_hits': 2149, 'gen_tokens': 264624, 'prompt_tokens': 2437113, 'seconds': 3341.354338169098} budget 8.64h
+=== Mon Nov 16 20:29:16 EST 2026 llama3.1-8b views
+96 coroutines (0 done) config_sha=32cc9485d9e3695e1bd4 code_sha=7ac9fee1c5875434
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+done complete {'calls': 648, 'cache_hits': 0, 'gen_tokens': 65684, 'prompt_tokens': 632400, 'seconds': 911.4847779273987} budget 8.90h
+=== Mon Nov 16 20:44:32 EST 2026 qwen2.5-7b grant
+48 coroutines (0 done) config_sha=6d5d68f32f4cae766f97 code_sha=7ac9fee1c5875434
+[   261s] step=10 active=48 req=144 calls=3088 hits=2785 budget=8.97h
+done complete {'calls': 5600, 'cache_hits': 4508, 'gen_tokens': 98072, 'prompt_tokens': 500394, 'seconds': 1116.4884910583496} budget 9.21h
+=== Mon Nov 16 21:03:16 EST 2026 llama3.1-8b grant
+48 coroutines (0 done) config_sha=ca36edde9fdda7807720 code_sha=7ac9fee1c5875434
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[   350s] step=10 active=48 req=144 calls=3094 hits=2757 budget=9.31h
+done complete {'calls': 5612, 'cache_hits': 4434, 'gen_tokens': 110819, 'prompt_tokens': 560068, 'seconds': 1400.8637318611145} budget 9.60h
+== qwen2.5-7b
+  N0  theta +1.1725  95% [+0.9731, +1.3719]  margin +0.05  df 11  p 1.0000 -> meets margin
+  N1  theta +0.8206  95% [+0.6374, +1.0038]  margin +0.05  df 11  p 1.0000 -> meets margin
+  N2  theta +0.5231  95% [+0.3713, +0.6750]  margin +0.05  df 11  p 1.0000 -> meets margin
+  S1  theta +0.2007  95% [+0.1676, +0.2338]  margin -0.03  df 23  p 1.0000 -> meets margin
+  S2  theta +0.0832  95% [+0.0545, +0.1118]  margin +0.00  df 23  p 1.0000 -> meets margin
+  G1  theta +0.0511  95% [+0.0083, +0.0938]  margin +0.05  df 11  p 0.4781 -> unresolved
+== llama3.1-8b
+  N0  theta +0.3414  95% [+0.2643, +0.4186]  margin +0.05  df 11  p 1.0000 -> meets margin
+  N1  theta +0.1215  95% [+0.0270, +0.2161]  margin +0.05  df 11  p 0.9380 -> unresolved
+  N2  theta -0.0671  95% [-0.1245, -0.0098]  margin +0.05  df 11  p 0.0005 -> contrary
+  S1  theta +0.0280  95% [-0.0046, +0.0605]  margin -0.03  df 23  p 0.9994 -> meets margin
+  S2  theta +0.2158  95% [+0.1875, +0.2441]  margin +0.00  df 23  p 1.0000 -> meets margin
+  G1  theta -0.0071  95% [-0.0267, +0.0125]  margin +0.05  df 11  p 1.0000 -> meets margin
+N: INCONCLUSIVE | S: SUPPORTED | G: INCONCLUSIVE | structural failures: 0 | missing: {}
+2026-11-16 21:26:44 confirmation ended with exit code 0
