@@ -1,0 +1,34 @@
+[Thu Nov 19 09:40:41 EST 2026] qwen2.5-7b real start 1795099241
+Traceback (most recent call last):
+  File "/Users/faouzi/Documents/EvoPrivacy/tools/f3_run.py", line 28, in <module>
+    g["main"]()
+  File "/Users/faouzi/Documents/EvoPrivacy/code/run_r4c.py", line 64, in main
+    cos.append(S.lineage(doms[d], s, logger(arm), scope_mode=sc, cons=cons, policy=pol, review=rev, env_tag=a.model))
+                         ~~~~^^^
+KeyError: 'healthcare-real'
+[Thu Nov 19 09:40:41 EST 2026] qwen2.5-7b real FAILED
+[Thu Nov 19 09:42:20 EST 2026] qwen2.5-7b real start 1795099340
+48 coroutines (0 done) config_sha=69a1cd2db24e7cf709cf code_sha=38bc761ea21486e9
+[   949s] step=10 active=48 req=144 calls=3114 hits=371
+done {'calls': 5668, 'cache_hits': 849, 'gen_tokens': 278258, 'prompt_tokens': 1453363, 'seconds': 3908.3401176929474}
+48 coroutines (0 done) config_sha=1e656e3ac84c620de97b code_sha=38bc761ea21486e9
+done {'calls': 612, 'cache_hits': 37, 'gen_tokens': 69690, 'prompt_tokens': 347093, 'seconds': 962.3829162120819}
+[Thu Nov 19 11:03:53 EST 2026] qwen2.5-7b done 1795104233
+[Thu Nov 19 11:03:53 EST 2026] llama3.1-8b real start 1795104233
+48 coroutines (0 done) config_sha=f48ca7733e9452032d37 code_sha=38bc761ea21486e9
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[  1157s] step=10 active=48 req=144 calls=3138 hits=362
+done {'calls': 5718, 'cache_hits': 847, 'gen_tokens': 262405, 'prompt_tokens': 1590382, 'seconds': 4028.8207795619965}
+48 coroutines (0 done) config_sha=09593b394b233e72af30 code_sha=38bc761ea21486e9
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+done {'calls': 612, 'cache_hits': 11, 'gen_tokens': 59679, 'prompt_tokens': 379172, 'seconds': 1042.584751367569}
+[Thu Nov 19 12:28:53 EST 2026] llama3.1-8b done 1795109333
+[Thu Nov 19 12:28:53 EST 2026] F3 DONE qwen2.5-7b llama3.1-8b
+[Thu Nov 19 15:39:06 EST 2026] qwen3-30b-a3b real start 1795120746
+48 coroutines (0 done) config_sha=1126f74991a5924a26e7 code_sha=38bc761ea21486e9
+[   760s] step=10 active=48 req=144 calls=3128 hits=415
+done {'calls': 5696, 'cache_hits': 896, 'gen_tokens': 316357, 'prompt_tokens': 1587977, 'seconds': 3002.153882265091}
+48 coroutines (0 done) config_sha=a5bcb13dc2eaa13325a6 code_sha=38bc761ea21486e9
+done {'calls': 612, 'cache_hits': 29, 'gen_tokens': 72086, 'prompt_tokens': 359220, 'seconds': 698.1243269443512}
+[Thu Nov 19 16:41:09 EST 2026] qwen3-30b-a3b done 1795124469
+[Thu Nov 19 16:41:09 EST 2026] F3 DONE qwen3-30b-a3b

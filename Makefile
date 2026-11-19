@@ -28,6 +28,7 @@ report:
 	$(PYTHON) tools/followup_report.py
 	$(PYTHON) tools/final_mutations.py
 	$(PYTHON) tools/final_p1.py
+	$(PYTHON) tools/final_f2f3.py
 
 paper:
 	mkdir -p build/paper

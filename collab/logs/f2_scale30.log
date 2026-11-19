@@ -1,0 +1,8 @@
+[Thu Nov 19 09:38:21 EST 2026] core start 1795099101
+288 coroutines (0 done) config_sha=76d06acd929b7d8ef9e1 code_sha=38bc761ea21486e9
+[  9527s] step=10 active=288 req=864 calls=18288 hits=4799
+done {'calls': 32640, 'cache_hits': 7788, 'gen_tokens': 1474249, 'prompt_tokens': 8396011, 'seconds': 20240.955303907394}
+[Thu Nov 19 15:16:40 EST 2026] core end; ctl start 1795119400
+96 coroutines (0 done) config_sha=804800594a54a00a5de0 code_sha=38bc761ea21486e9
+done {'calls': 1188, 'cache_hits': 35, 'gen_tokens': 153429, 'prompt_tokens': 711384, 'seconds': 1331.7318527698517}
+[Thu Nov 19 15:38:59 EST 2026] F2 DONE 1795120739
