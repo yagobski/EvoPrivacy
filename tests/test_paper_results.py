@@ -27,7 +27,7 @@ DEFINITION = re.compile(r"\\(?:newcommand|renewcommand|providecommand)\*?\s*\{?\
 # TeX, package and class commands used by the hand-written sources. A result command that is not generated
 # must fail the test instead of being filtered out, so this list contains no result names.
 TEX_COMMANDS = set("""
-    Description PassOptionsToPackage par sloppy S acmJournal appendix author begin bibliography bibliographystyle big bigcap
+    Description PassOptionsToPackage par sloppy url S acmJournal appendix author begin bibliography bibliographystyle big bigcap
     bigcup bottomrule cap caption centering cite clearpage cmidrule cup documentclass emergencystretch emph end
     footnotesize graphicspath in includegraphics input item kappa keywords label le linewidth maketitle mathcal
     mathrm midrule multicolumn neq newcommand newtheorem notin not omega paragraph qquad quad ref resizebox section
