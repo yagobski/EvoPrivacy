@@ -1,0 +1,56 @@
+[Tue Nov 24 21:27:17 EST 2026] qwen2.5-7b start 1795573637
+480 lineages to run (0 done), gens=[1, 2, 3, 4, 5]
+[     2s] step=1 active=480 req=3240 calls=3240 hits=3240
+[     3s] step=2 active=480 req=2880 calls=6120 hits=6120
+[     3s] step=3 active=480 req=1440 calls=7560 hits=7560
+[    51s] step=4 active=384 req=2952 calls=10512 hits=10416
+[    51s] step=5 active=384 req=1152 calls=11664 hits=11568
+[    51s] step=6 active=384 req=1360 calls=13024 hits=12928
+[   463s] step=7 active=288 req=2376 calls=15400 hits=14980
+[   463s] step=8 active=288 req=864 calls=16264 hits=15844
+[   588s] step=9 active=192 req=1800 calls=18064 hits=17554
+[   588s] step=10 active=192 req=576 calls=18640 hits=18130
+[   588s] step=11 active=192 req=888 calls=19528 hits=19018
+[  1055s] step=12 active=96 req=1224 calls=20752 hits=19918
+[  1055s] step=13 active=96 req=288 calls=21040 hits=20206
+[  1220s] step=14 active=0 req=648 calls=21688 hits=20752
+done {'calls': 21688, 'cache_hits': 20752, 'gen_tokens': 112883, 'prompt_tokens': 534317, 'seconds': 1210.5047295093536}
+[Tue Nov 24 21:47:38 EST 2026] qwen2.5-7b end 1795574858
+[Tue Nov 24 21:47:38 EST 2026] qwen3-30b-a3b start 1795574858
+480 lineages to run (0 done), gens=[1, 2, 3, 4, 5]
+[     2s] step=1 active=480 req=3240 calls=3240 hits=3240
+[     3s] step=2 active=480 req=2880 calls=6120 hits=6120
+[     3s] step=3 active=480 req=1440 calls=7560 hits=7560
+[    66s] step=4 active=384 req=2952 calls=10512 hits=10404
+[    66s] step=5 active=384 req=1152 calls=11664 hits=11556
+[    66s] step=6 active=384 req=1392 calls=13056 hits=12948
+[   475s] step=7 active=288 req=2376 calls=15432 hits=15000
+[   475s] step=8 active=288 req=864 calls=16296 hits=15864
+[   593s] step=9 active=192 req=1800 calls=18096 hits=17586
+[   593s] step=10 active=192 req=576 calls=18672 hits=18162
+[   593s] step=11 active=192 req=892 calls=19564 hits=19054
+[  1064s] step=12 active=96 req=1224 calls=20788 hits=19954
+[  1064s] step=13 active=96 req=288 calls=21076 hits=20242
+[  1170s] step=14 active=0 req=648 calls=21724 hits=20821
+done {'calls': 21724, 'cache_hits': 20821, 'gen_tokens': 131465, 'prompt_tokens': 573247, 'seconds': 1159.7976698875427}
+[Tue Nov 24 22:07:08 EST 2026] qwen3-30b-a3b end 1795576028
+[Tue Nov 24 22:07:08 EST 2026] llama3.1-8b start 1795576028
+480 lineages to run (0 done), gens=[1, 2, 3, 4, 5]
+[     2s] step=1 active=480 req=3240 calls=3240 hits=3240
+[     3s] step=2 active=480 req=2880 calls=6120 hits=6120
+[     3s] step=3 active=480 req=1440 calls=7560 hits=7560
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[    68s] step=4 active=384 req=2952 calls=10512 hits=10437
+[    68s] step=5 active=384 req=1152 calls=11664 hits=11589
+[    68s] step=6 active=384 req=1400 calls=13064 hits=12989
+[   512s] step=7 active=288 req=2376 calls=15440 hits=15041
+[   513s] step=8 active=288 req=864 calls=16304 hits=15905
+[   636s] step=9 active=192 req=1800 calls=18104 hits=17624
+[   636s] step=10 active=192 req=576 calls=18680 hits=18200
+[   636s] step=11 active=192 req=864 calls=19544 hits=19064
+[  1111s] step=12 active=96 req=1224 calls=20768 hits=19964
+[  1111s] step=13 active=96 req=288 calls=21056 hits=20252
+[  1254s] step=14 active=0 req=648 calls=21704 hits=20816
+done {'calls': 21704, 'cache_hits': 20816, 'gen_tokens': 102027, 'prompt_tokens': 535939, 'seconds': 1243.6710350513458}
+[Tue Nov 24 22:28:03 EST 2026] llama3.1-8b end 1795577283
+[Tue Nov 24 22:28:03 EST 2026] F4 DONE 1795577283

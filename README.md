@@ -6,7 +6,7 @@ Self-evolving LLM agents distill procedures and memory notes from their own inte
 
 - a prototype of **context-bound learned artifacts**: every learned skill or note carries the policy key of the episode it came from (authenticated role, declared purpose, consent state), labels are intersected through every derivation, and a trusted selector filters ineligible artifacts before ranking;
 - a **preregistered factorial study** (Qwen2.5-7B and Llama-3.1-8B, 576 core lineages, with a registered replication on Mistral-7B and Gemma-2-9B) of what this confinement prevents and what it costs;
-- **follow-up experiments** planned after the registered studies: a 32B model and two semantic judges (F1), the full registered design on the 30B mixture-of-experts model Qwen3-30B-A3B (F2), and the drift test on records of real people from the MIMIC-IV Clinical Database Demo and the PKDD'99 Czech bank data (F3); and earlier **exploratory experiments** on four models;
+- **follow-up experiments** planned after the registered studies: a 32B model and two semantic judges (F1), the full registered design on the 30B mixture-of-experts model Qwen3-30B-A3B (F2), the drift test on records of real people from the MIMIC-IV Clinical Database Demo and the PKDD'99 Czech bank data (F3), and the drift after every generation of learning on the registered histories (F4); and earlier **exploratory experiments** on four models;
 - every log, cache and script needed to regenerate each number, table and figure of the paper without a GPU.
 
 The registered verdict is **inconclusive**: unconfined learning drifted outside its learning support, confinement removed that drift exactly and confined learning remained useful, but non-inferiority of its utility to unconfined learning was not established. The paper reports that verdict unchanged.
@@ -39,7 +39,7 @@ The paper keeps three kinds of results apart, and so does the repository.
 | Class | Where | Status |
 |---|---|---|
 | Registered study | `collab/preregs/R4*.md`, `code/run_r4c.py`, `results/collab/r4c_*.jsonl`, `tools/r4_analyze.py` | Protocol, code and analysis frozen before inference; the verdict is the frozen analyzer's |
-| Follow-up experiments | `collab/preregs/F{1,2,3}_*.md`, `tools/followup_*.sh`, `tools/f2_*`, `tools/f3_*`, `code/run_judge.py`, `code/evoprivacy/real_domains.py`, `data/real/`, `results/followup/` | Planned after the registered results were known, plan fixed before their own inference; exploratory |
+| Follow-up experiments | `collab/preregs/F{1,2,3,4}_*.md`, `tools/followup_*.sh`, `tools/f2_*`, `tools/f3_*`, `tools/f4_*`, `code/run_judge.py`, `code/evoprivacy/real_domains.py`, `data/real/`, `results/followup/` | Planned after the registered results were known, plan fixed before their own inference; exploratory |
 | Earlier four-model experiments | `code/run_main.py`, `code/run_oop.py`, `results/current/`, `results/capability/` | Run while the design was still changing; exploratory |
 
 Post hoc analyses of the registered logs (`tools/final_extra.py`, `tools/final_robustness.py`, `tools/final_mutations.py`) are exploratory as well and are labelled so in the paper.
