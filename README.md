@@ -66,7 +66,7 @@ Building the PDF needs [Tectonic](https://tectonic-typesetting.github.io) on the
 | `make test` | Conformance tests; regenerates every generated paper file in a scratch copy and compares it byte for byte with the committed one; reruns the frozen analyzer; checks the frozen files against the preregistration manifest | CPU |
 | `make analyze` | Frozen registered analysis, `results/collab/r4c_*.jsonl` → `results/collab/r4_analysis.json` | CPU |
 | `make validate` | Stricter structural validation of the registered logs | CPU |
-| `make report` | Regenerates all macros, tables and the results figure in `paper/` | CPU |
+| `make report` | Regenerates all macros, tables and result figures in `paper/` | CPU |
 | `make figure` | Regenerates the concept figure (schematic, committed as PDF) | `cairosvg`, Liberation Sans and DejaVu Sans fonts |
 | `make paper` | Compiles the manuscript, which is not distributed; fails without it | Tectonic |
 | `make replay` | Reruns the registered runner with inference disabled and compares every lineage record with the stored logs | model directories |
