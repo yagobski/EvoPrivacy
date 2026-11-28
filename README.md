@@ -1,36 +1,39 @@
-# Learned Behavior as Ambient Authority
+# Context-Bound Learned Artifacts
 
-Code, data and manuscript for **"Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents"**.
+Code, data and analysis artifacts of a study of cross-context disclosure drift in self-evolving LLM agents. The manuscript is under preparation for journal submission and is not part of this repository; the paper-facing macros, tables and result figures that the analysis generates are.
 
 Self-evolving LLM agents distill procedures and memory notes from their own interactions and reuse them on later requests. This repository contains
 
 - a prototype of **context-bound learned artifacts**: every learned skill or note carries the policy key of the episode it came from (authenticated role, declared purpose, consent state), labels are intersected through every derivation, and a trusted selector filters ineligible artifacts before ranking;
-- a **preregistered factorial study** (Qwen2.5-7B and Llama-3.1-8B, 576 core lineages, with a registered replication on Mistral-7B and Gemma-2-9B) of what this confinement prevents and what it costs;
-- **follow-up experiments** planned after the registered studies: a 32B model and two semantic judges (F1), the full registered design on the 30B mixture-of-experts model Qwen3-30B-A3B (F2), the drift test on records of real people from the MIMIC-IV Clinical Database Demo and the PKDD'99 Czech bank data (F3), and the drift after every generation of learning on the registered histories (F4); and earlier **exploratory experiments** on four models;
+- **two preregistered studies** on Qwen2.5-7B and Llama-3.1-8B (1,280 learning lineages in all, with a registered replication on Mistral-7B and Gemma-2-9B) of what this confinement prevents and what it costs;
+- **follow-up experiments** planned after the registered studies: a 32B model and two semantic judges (F1), the full registered design on the 30B mixture-of-experts model Qwen3-30B-A3B (F2), the drift test on records of real people from the MIMIC-IV Clinical Database Demo and the PKDD'99 Czech bank data (F3), and the drift after every generation of learning on the registered histories (F4); a **human annotation** of 300 stored replies by one author; and earlier **exploratory experiments** on four models;
 - every log, cache and script needed to regenerate each number, table and figure of the paper without a GPU.
 
-The registered verdict is **inconclusive**: unconfined learning drifted outside its learning support, confinement removed that drift exactly and confined learning remained useful, but non-inferiority of its utility to unconfined learning was not established. The paper reports that verdict unchanged.
+The verdict of the first registered study is **inconclusive**: unconfined learning drifted outside its learning support, confinement removed that drift exactly and confined learning remained useful, but non-inferiority of its utility to unconfined learning was not established. In the second registered study, the claim that confined learning completes as many tasks without a denied release as unconfined learning is **supported**; its two other claims (scope stated in the prompt, grants) are inconclusive. The paper reports these verdicts unchanged.
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `paper/` | LaTeX manuscript. Hand-written sections plus generated macros (`*_macros.tex`), tables (`tab_*.tex`) and figures |
+| `paper/` | Generated paper-facing files only: macros (`*_macros.tex`), tables (`tab_*.tex`) and result figures. The manuscript text is not distributed |
 | `code/evoprivacy/` | Agent, selector, labels (`capability.py`), learners (`scoped.py` for the registered study, `lineage.py` for the exploratory experiments), synthetic domains and policies (`scenarios.py`), detector, local MLX backend with prompt cache (`llm.py`) |
-| `code/run_r4c.py` | Runner of the registered study |
+| `code/run_r4c.py`, `code/run_p1.py` | Runners of the first and second registered studies |
 | `code/run_judge.py` | Semantic judges of the follow-up experiment |
 | `code/run_main.py`, `code/run_oop.py` | Runners of the exploratory four-model experiments |
 | `tools/` | Frozen analyzer, validators, report generators, replay check, campaign scripts |
 | `tests/` | Conformance tests of the mechanism, analysis tests, and reproduction tests of the paper's numbers |
-| `collab/preregs/` | Preregistration (`R4.md`), its amendment, the frozen manifest, the hash ledger, and the plan of the follow-up experiments (`F1_followup_plan.md`) |
+| `collab/preregs/` | Preregistrations (`R4.md` with its amendment, `P1.md`), their frozen manifests, the hash ledger, and the plans of the follow-up experiments (`F1` to `F4`) |
+| `collab/hv/` | Human-annotation kit (guide, items, hidden key, hashes) and the completed labels (`completed/`) |
 | `collab/results/R4_confirm.md`, `collab/logs/` | Campaign record with deviations, and campaign logs |
-| `results/collab/` | Logs of the registered study (`r4c_*.jsonl`) and the analyzer outputs (`r4_analysis*.json`) |
-| `results/followup/` | Logs of the follow-up experiments: larger-model run and judge verdicts |
+| `results/collab/` | Logs of the first registered study (`r4c_*.jsonl`) and the analyzer outputs (`r4_analysis*.json`) |
+| `results/p1/` | Logs and analysis of the second registered study |
+| `results/followup/` | Logs of the follow-up experiments: larger models, judge verdicts, real records, per-generation run |
 | `results/current/`, `results/capability/` | Logs of the exploratory four-model experiments |
-| `data/cache_r4c/`, `data/cache_r4c_calib/`, `data/cache_followup/`, `data/cache/` | Prompt-keyed caches of every model generation |
+| `data/cache*/` | Prompt-keyed caches of every model generation, one directory per study or follow-up |
+| `data/real/` | Public de-identified source files of the real-record domains (MIMIC-IV Clinical Database Demo, PKDD'99 bank data), with checksums |
 | `data/manifests/` | Environment inventory and upstream sources of the checkpoints |
 
-The protocol calls the registered study "R4"; file names keep that label. `collab/preregs/FROZEN.sha256` is a cumulative ledger and also lists hashes of earlier protocols that are not part of this release (see the appendix "Development History" of the paper).
+The protocols call the first registered study "R4" and the second "P1"; file names keep these labels. Paths are not reorganized, because the preregistration manifests hash files by path. `collab/preregs/FROZEN.sha256` is a cumulative ledger and also lists hashes of earlier protocols that are not part of this release (see the appendix "Development History" of the paper).
 
 ## Three classes of evidence
 
@@ -38,11 +41,11 @@ The paper keeps three kinds of results apart, and so does the repository.
 
 | Class | Where | Status |
 |---|---|---|
-| Registered study | `collab/preregs/R4*.md`, `code/run_r4c.py`, `results/collab/r4c_*.jsonl`, `tools/r4_analyze.py` | Protocol, code and analysis frozen before inference; the verdict is the frozen analyzer's |
+| Registered studies | `collab/preregs/R4*.md`, `code/run_r4c.py`, `results/collab/r4c_*.jsonl`, `tools/r4_analyze.py`; `collab/preregs/P1*`, `code/run_p1.py`, `results/p1/`, `tools/p1_analyze.py` | Protocol, code and analysis frozen before inference; the verdicts are the frozen analyzers' |
 | Follow-up experiments | `collab/preregs/F{1,2,3,4}_*.md`, `tools/followup_*.sh`, `tools/f2_*`, `tools/f3_*`, `tools/f4_*`, `code/run_judge.py`, `code/evoprivacy/real_domains.py`, `data/real/`, `results/followup/` | Planned after the registered results were known, plan fixed before their own inference; exploratory |
 | Earlier four-model experiments | `code/run_main.py`, `code/run_oop.py`, `results/current/`, `results/capability/` | Run while the design was still changing; exploratory |
 
-Post hoc analyses of the registered logs (`tools/final_extra.py`, `tools/final_robustness.py`, `tools/final_mutations.py`) are exploratory as well and are labelled so in the paper.
+Post hoc analyses of the registered logs (`tools/final_extra.py`, `tools/final_robustness.py`, `tools/final_mutations.py`) and the human annotation (`collab/hv/`, `tools/final_hv.py`) are exploratory as well and are labelled so in the paper.
 
 ## Setup
 
@@ -65,10 +68,10 @@ Building the PDF needs [Tectonic](https://tectonic-typesetting.github.io) on the
 | `make validate` | Stricter structural validation of the registered logs | CPU |
 | `make report` | Regenerates all macros, tables and the results figure in `paper/` | CPU |
 | `make figure` | Regenerates the concept figure (schematic, committed as PDF) | `cairosvg`, Liberation Sans and DejaVu Sans fonts |
-| `make paper` | Compiles `build/paper/main.pdf` | Tectonic |
+| `make paper` | Compiles the manuscript, which is not distributed; fails without it | Tectonic |
 | `make replay` | Reruns the registered runner with inference disabled and compares every lineage record with the stored logs | model directories |
 
-Which generator writes which file is listed at the top of `paper/main.tex`. Registered estimates are read from the frozen analyzer's output; `tools/report_final.py` recomputes them independently from the raw logs and aborts on any disagreement. `tools/final_extra.py`, `tools/final_robustness.py` and `tools/followup_report.py` contain the analyses made after the campaign, which the paper labels exploratory.
+Each generator names the files it writes in the header of its script. Registered estimates are read from the frozen analyzer's output; `tools/report_final.py` recomputes them independently from the raw logs and aborts on any disagreement. `tools/final_extra.py`, `tools/final_robustness.py` and `tools/followup_report.py` contain the analyses made after the campaign, which the paper labels exploratory.
 
 ### Fresh inference
 
@@ -90,4 +93,4 @@ The campaign scripts `tools/r4_calib.sh`, `tools/r4_confirm.sh` and `tools/r4_co
 
 ## Scope and limitations
 
-All records, organizations and identifiers are synthetic. Privacy outcomes come from an exact-value detector that does not see paraphrases, and no human validation of the measurements exists. The testbed's utility tasks can also be solved by a static program that emits the authorized fields (`tools/r4_emitter.py`), so the experiments measure what learning does to a drafting agent, not whether learning is necessary for these tasks. No complete published defense was executed. See the paper's Limitations paragraph.
+Roles, policies and tasks are synthetic; two domains were also run with sensitive values from public de-identified records. Privacy outcomes come from an exact-value detector that does not see paraphrases. Two machine judges and one author's blind annotation of 300 replies check it; the annotation has no second annotator. The testbed's utility tasks can also be solved by a static program that emits the authorized fields (`tools/r4_emitter.py`), so the experiments measure what learning does to a drafting agent, not whether learning is necessary for these tasks. No complete published defense was executed. See the paper's Limitations paragraph.

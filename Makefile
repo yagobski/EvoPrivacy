@@ -30,6 +30,7 @@ report:
 	$(PYTHON) tools/final_p1.py
 	$(PYTHON) tools/final_f2f3.py
 	$(PYTHON) tools/final_overview.py
+	$(PYTHON) tools/final_hv.py
 
 paper:
 	mkdir -p build/paper

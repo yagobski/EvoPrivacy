@@ -20,9 +20,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper"
 GENERATED_MACROS = ["cap_macros.tex", "text_macros.tex", "r4_macros.tex", "final_macros.tex", "extra_macros.tex", "robust_macros.tex",
-                    "followup_macros.tex", "mut_macros.tex", "p1_macros.tex", "f23_macros.tex", "overview_macros.tex"]
+                    "followup_macros.tex", "mut_macros.tex", "p1_macros.tex", "f23_macros.tex", "overview_macros.tex", "hv_macros.tex"]
 GENERATORS = ["tools/report_capability.py", "tools/report_final.py", "tools/final_extra.py", "tools/final_robustness.py",
-              "tools/followup_report.py", "tools/final_mutations.py", "tools/final_p1.py", "tools/final_f2f3.py", "tools/final_overview.py"]
+              "tools/followup_report.py", "tools/final_mutations.py", "tools/final_p1.py", "tools/final_f2f3.py", "tools/final_overview.py", "tools/final_hv.py"]
 DEFINITION = re.compile(r"\\(?:newcommand|renewcommand|providecommand)\*?\s*\{?\s*\\([A-Za-z]+)")
 # TeX, package and class commands used by the hand-written sources. A result command that is not generated
 # must fail the test instead of being filtered out, so this list contains no result names.
@@ -72,6 +72,8 @@ def mirror(tmp_path):
             dst.symlink_to(src)
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "real").symlink_to(ROOT / "data" / "real")  # public input files of the real-record domains
+    (tmp_path / "collab").mkdir()
+    (tmp_path / "collab" / "hv").symlink_to(ROOT / "collab" / "hv")  # human-annotation kit and labels (read only)
     (tmp_path / "paper").mkdir()
     return tmp_path
 

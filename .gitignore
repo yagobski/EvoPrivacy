@@ -15,3 +15,14 @@ tools/bin/
 # SQLite side files
 *.sqlite-wal
 *.sqlite-shm
+
+# manuscript: not published before submission (generated macros, tables and result figures stay tracked)
+paper/main.tex
+paper/abstract.tex
+paper/authors.tex
+paper/references.bib
+paper/sec_*.tex
+paper/acmart.cls
+paper/ACM-Reference-Format.bst
+paper/acmnumeric.*
+paper/figures/fig-concept.pdf
