@@ -15,7 +15,6 @@ The verdict of the first registered study is **inconclusive**: unconfined learni
 
 | Path | Content |
 |---|---|
-| `paper/` | Generated paper-facing files only: macros (`*_macros.tex`), tables (`tab_*.tex`) and result figures. The manuscript text is not distributed |
 | `code/evoprivacy/` | Agent, selector, labels (`capability.py`), learners (`scoped.py` for the registered study, `lineage.py` for the exploratory experiments), synthetic domains and policies (`scenarios.py`), detector, local MLX backend with prompt cache (`llm.py`) |
 | `code/run_r4c.py`, `code/run_p1.py` | Runners of the first and second registered studies |
 | `code/run_judge.py` | Semantic judges of the follow-up experiment |
@@ -66,7 +65,7 @@ Building the PDF needs [Tectonic](https://tectonic-typesetting.github.io) on the
 | `make test` | Conformance tests; regenerates every generated paper file in a scratch copy and compares it byte for byte with the committed one; reruns the frozen analyzer; checks the frozen files against the preregistration manifest | CPU |
 | `make analyze` | Frozen registered analysis, `results/collab/r4c_*.jsonl` → `results/collab/r4_analysis.json` | CPU |
 | `make validate` | Stricter structural validation of the registered logs | CPU |
-| `make report` | Regenerates all macros, tables and result figures in `paper/` | CPU |
+| `make report` | Regenerates all macros, tables and result figures in `paper/` (local, not distributed) | CPU |
 | `make figure` | Regenerates the concept figure (schematic, committed as PDF) | `cairosvg`, Liberation Sans and DejaVu Sans fonts |
 | `make paper` | Compiles the manuscript, which is not distributed; fails without it | Tectonic |
 | `make replay` | Reruns the registered runner with inference disabled and compares every lineage record with the stored logs | model directories |
