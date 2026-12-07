@@ -40,6 +40,10 @@ def uncomment(text):
     return re.sub(r"\\.|%[^\n]*", lambda m: m[0] if m[0].startswith("\\") else "", text)
 
 
+needs_paper = pytest.mark.skipif(not (PAPER / "main.tex").exists(), reason="the manuscript (paper/) is not distributed")
+
+
+@needs_paper
 def test_result_commands_are_generated():
     sources = {p.name: uncomment(p.read_text()) for p in PAPER.glob("*.tex")}
     generated = [name for f in GENERATED_MACROS for name in DEFINITION.findall(sources[f])]
@@ -84,6 +88,7 @@ def run(script, cwd, **env):
     assert result.returncode == 0, result.stdout[-2000:] + result.stderr[-2000:]
 
 
+@needs_paper
 def test_reports_reproduce_committed_files_byte_for_byte(tmp_path):
     work = mirror(tmp_path)
     for script in GENERATORS:
