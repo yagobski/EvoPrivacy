@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents"
+authors:
+  - family-names: "El Yagoubi"
+    given-names: "Faouzi"
+  - family-names: "Quintero"
+    given-names: "Alejandro"
+  - family-names: "Al Mallah"
+    given-names: "Ranwa"
+year: 2026
+identifiers:
+  - type: other
+    value: "arXiv:2612.07857"
+url: "https://arxiv.org/abs/2612.07857"
+preferred-citation:
+  type: article
+  title: "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents"
+  authors:
+    - family-names: "El Yagoubi"
+      given-names: "Faouzi"
+    - family-names: "Quintero"
+      given-names: "Alejandro"
+    - family-names: "Al Mallah"
+      given-names: "Ranwa"
+  journal: "arXiv preprint arXiv:2612.07857"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.07857"

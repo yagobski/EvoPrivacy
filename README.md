@@ -1,5 +1,7 @@
 # Context-Bound Learned Artifacts
 
+**Paper:** [Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents](https://arxiv.org/abs/2612.07857) (arXiv:2612.07857) · [Hugging Face Papers](https://huggingface.co/papers/2612.07857) · [Cite](#citation)
+
 Code, data and analysis artifacts of a study of cross-context disclosure drift in self-evolving LLM agents. The manuscript is under preparation for journal submission and is not part of this repository; the paper-facing macros, tables and result figures that the analysis generates are.
 
 Self-evolving LLM agents distill procedures and memory notes from their own interactions and reuse them on later requests. This repository contains
@@ -93,3 +95,17 @@ The campaign scripts `tools/r4_calib.sh`, `tools/r4_confirm.sh` and `tools/r4_co
 ## Scope and limitations
 
 Roles, policies and tasks are synthetic; two domains were also run with sensitive values from public de-identified records. Privacy outcomes come from an exact-value detector that does not see paraphrases. Two machine judges and one author's blind annotation of 300 replies check it; the annotation has no second annotator. The testbed's utility tasks can also be solved by a static program that emits the authorized fields (`tools/r4_emitter.py`), so the experiments measure what learning does to a drafting agent, not whether learning is necessary for these tasks. No complete published defense was executed. See the paper's Limitations paragraph.
+
+## Citation
+
+If you use this code or data, please cite:
+
+```bibtex
+@article{elyagoubi2026ambient,
+  title   = {Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents},
+  author  = {El Yagoubi, Faouzi and Quintero, Alejandro and Al Mallah, Ranwa},
+  journal = {arXiv preprint arXiv:2612.07857},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.07857}
+}
+```
