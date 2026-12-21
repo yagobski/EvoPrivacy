@@ -1,8 +1,8 @@
-# Context-Bound Learned Artifacts
+# EvoPrivacy: Context-Bound Learned Artifacts
 
-**Paper:** [Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents](https://arxiv.org/abs/2612.07857) (arXiv:2612.07857) · [Hugging Face Papers](https://huggingface.co/papers/2612.07857) · [Cite](#citation)
+**Paper:** [Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents](https://arxiv.org/abs/2612.07857) (arXiv:2612.07857) · [Hugging Face Papers](https://huggingface.co/papers/2612.07857) · [Cite](#citation) · [Code license (MIT)](#license)
 
-Code, data and analysis artifacts of a study of cross-context disclosure drift in self-evolving LLM agents. The manuscript is under preparation for journal submission and is not part of this repository; the paper-facing macros, tables and result figures that the analysis generates are.
+EvoPrivacy tests whether procedures and memory notes learned in one context lead an agent to disclose information in another. This repository includes the implementation, preregistrations, cached model outputs and analysis scripts. The manuscript is available on [arXiv](https://arxiv.org/abs/2612.07857). Its LaTeX sources and generated tables and figures are outside this release.
 
 Self-evolving LLM agents distill procedures and memory notes from their own interactions and reuse them on later requests. This repository contains
 
@@ -64,11 +64,11 @@ Building the PDF needs [Tectonic](https://tectonic-typesetting.github.io) on the
 
 | Command | What it does | Needs |
 |---|---|---|
-| `make test` | Conformance tests; regenerates every generated paper file in a scratch copy and compares it byte for byte with the committed one; reruns the frozen analyzer; checks the frozen files against the preregistration manifest | CPU |
+| `make test` | Runs conformance tests, reproduces the registered analysis and checks the frozen files against the preregistration manifest. Two manuscript checks run only when the local paper sources are present. | CPU |
 | `make analyze` | Frozen registered analysis, `results/collab/r4c_*.jsonl` → `results/collab/r4_analysis.json` | CPU |
 | `make validate` | Stricter structural validation of the registered logs | CPU |
 | `make report` | Regenerates all macros, tables and result figures in `paper/` (local, not distributed) | CPU |
-| `make figure` | Regenerates the concept figure (schematic, committed as PDF) | `cairosvg`, Liberation Sans and DejaVu Sans fonts |
+| `make figure` | Regenerates the concept figure locally as a PDF | `cairosvg`, Liberation Sans and DejaVu Sans fonts |
 | `make paper` | Compiles the manuscript, which is not distributed; fails without it | Tectonic |
 | `make replay` | Reruns the registered runner with inference disabled and compares every lineage record with the stored logs | model directories |
 
@@ -95,6 +95,12 @@ The campaign scripts `tools/r4_calib.sh`, `tools/r4_confirm.sh` and `tools/r4_co
 ## Scope and limitations
 
 Roles, policies and tasks are synthetic; two domains were also run with sensitive values from public de-identified records. Privacy outcomes come from an exact-value detector that does not see paraphrases. Two machine judges and one author's blind annotation of 300 replies check it; the annotation has no second annotator. The testbed's utility tasks can also be solved by a static program that emits the authorized fields (`tools/r4_emitter.py`), so the experiments measure what learning does to a drafting agent, not whether learning is necessary for these tasks. No complete published defense was executed. See the paper's Limitations paragraph.
+
+## License
+
+The [MIT License](LICENSE) covers EvoPrivacy’s original source code in `code/`, `tools/` and `tests/`, together with the root `Makefile` and the accompanying software documentation.
+
+The license excludes datasets, model outputs, caches, experimental results, study protocols, annotations and the paper, including its tables and figures. Third-party materials retain their own terms. See [data sources and terms](data/real/README.md) for the MIMIC-IV demo and PKDD’99 datasets.
 
 ## Citation
 
