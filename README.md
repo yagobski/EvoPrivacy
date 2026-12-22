@@ -2,7 +2,11 @@
 
 **Paper:** [Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents](https://arxiv.org/abs/2612.07857) (arXiv:2612.07857) · [Hugging Face Papers](https://huggingface.co/papers/2612.07857) · [Cite](#citation) · [Code license (MIT)](#license)
 
-EvoPrivacy tests whether procedures and memory notes learned in one context lead an agent to disclose information in another. This repository includes the implementation, preregistrations, cached model outputs and analysis scripts. The manuscript is available on [arXiv](https://arxiv.org/abs/2612.07857). Its LaTeX sources and generated tables and figures are outside this release.
+A skill can transfer to a new task. The permission to use what it learned should not transfer with it. **EvoPrivacy studies cross-context disclosure drift:** an agent can disclose information that the current policy forbids simply by reusing what it learned earlier, even without an attacker or poisoned training data.
+
+After six learning generations, policy-denied disclosures reached 1.7–3.2× the pre-learning baseline across the six evaluated models. EvoPrivacy checks each learned item's scope before ranking it for reuse. In the evaluated contexts where no learning had occurred, the confined agent matched the pre-learning baseline. This is a result about learned-artifact selection, not a guarantee for every disclosure channel. See [the preprint, §§4–5](https://arxiv.org/html/2612.07857v2#S4) for the design, evidence, and utility trade-off.
+
+This repository contains the implementation, preregistrations, cached model outputs, and analysis scripts. The manuscript is available on [arXiv](https://arxiv.org/abs/2612.07857). Its LaTeX sources and generated tables and figures are outside this release.
 
 Self-evolving LLM agents distill procedures and memory notes from their own interactions and reuse them on later requests. This repository contains
 
